@@ -2,7 +2,6 @@
 students = {}
 
 
-
 def add_student():
     roll_no = input("Enter roll number: ").strip()
     name = input("Enter student name: ").strip()
@@ -20,13 +19,13 @@ def add_student():
 
 
 def mark_attendance():
-    roll_no = input("Enter roll number: ")
+    roll_no = input("Enter roll number: ").strip()
 
     if roll_no not in students:
         print("Student not found!")
         return
 
-    status = input("Enter P for Present or A for Absent: ").upper()
+    status = input("Enter P for Present or A for Absent: ").strip().upper()
 
     if status not in ["P", "A"]:
         print("Invalid attendance status!")
@@ -41,12 +40,13 @@ def display_students():
         print("No students found!")
         return
 
+    print("\n===== STUDENT LIST =====")
     for roll_no, details in students.items():
         print(f"{roll_no} - {details['name']}")
 
 
 def attendance_percentage():
-    roll_no = input("Enter roll number: ")
+    roll_no = input("Enter roll number: ").strip()
 
     if roll_no not in students:
         print("Student not found!")
@@ -64,6 +64,28 @@ def attendance_percentage():
     print(f"Attendance: {percentage:.2f}%")
 
 
+def attendance_report():
+    if not students:
+        print("No students available!")
+        return
+
+    print("\n===== ATTENDANCE REPORT =====")
+
+    for roll_no, details in students.items():
+        records = details["attendance"]
+        total = len(records)
+        present = records.count("P")
+        absent = records.count("A")
+
+        percentage = (present / total * 100) if total else 0
+
+        print(f"\nRoll Number: {roll_no}")
+        print(f"Name: {details['name']}")
+        print(f"Present: {present}")
+        print(f"Absent: {absent}")
+        print(f"Attendance: {percentage:.2f}%")
+
+
 def main():
     while True:
         print("\n===== STUDENT ATTENDANCE SYSTEM =====")
@@ -71,9 +93,10 @@ def main():
         print("2. Mark Attendance")
         print("3. Display Students")
         print("4. Attendance Percentage")
-        print("5. Exit")
+        print("5. Attendance Report")
+        print("6. Exit")
 
-        choice = input("Enter your choice: ")
+        choice = input("Enter your choice: ").strip()
 
         if choice == "1":
             add_student()
@@ -84,6 +107,8 @@ def main():
         elif choice == "4":
             attendance_percentage()
         elif choice == "5":
+            attendance_report()
+        elif choice == "6":
             print("Exiting program...")
             break
         else:
