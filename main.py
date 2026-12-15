@@ -2,11 +2,14 @@
 students = {}
 
 
-def add_student():
-    roll_no = input("Enter roll number: ")
-    name = input("Enter student name: ")
 
-    if roll_no in students:
+def add_student():
+    roll_no = input("Enter roll number: ").strip()
+    name = input("Enter student name: ").strip()
+
+    if not roll_no or not name:
+        print("Roll number and name cannot be empty!")
+    elif roll_no in students:
         print("Student already exists!")
     else:
         students[roll_no] = {
